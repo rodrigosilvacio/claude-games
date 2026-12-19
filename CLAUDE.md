@@ -29,3 +29,8 @@ As skills em `.claude/skills/` vêm de
 - Arte é procedural (Canvas 2D) em `src/art/textures.js`, seguindo a direção de arte no topo do arquivo (luz do sol à direita, contorno #2a1d24, perspectiva atmosférica). Mudanças de arte passam pela skill `create-game-assets`.
 - Controles: A/D ou ←/→ movem, Espaço ou ↑ pula, F/G espada, S/↓ escudo (a partir da Fase 3).
 - Vidas: começa com 3, maçã = +1 vida (máx. 9); ao cair renasce na entrada da arena.
+
+## Skill Langfuse
+
+- `.claude/skills/langfuse/` vem de [langfuse/skills](https://github.com/langfuse/skills) (MIT, commit `e2b82c9`). Serve para instrumentar chamadas de LLM e agentes (tracing, prompts, avaliações).
+- O jogo hoje não faz nenhuma chamada de LLM e roda só no navegador (GitHub Pages). Nunca colocar a chave secreta do Langfuse no código do navegador: tracing só a partir de um backend com `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` e `LANGFUSE_BASE_URL` em variáveis de ambiente.
